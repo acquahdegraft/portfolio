@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Handover notes for portfolio</title>
+    <style>
+:root {
+  --sp-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sp-font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sp-text-size: 1.0625rem;
+  --sp-line-height: 1.6;
+  --sp-measure: 42rem;
+  --sp-ink: #17181c;
+  --sp-ink-muted: #55596a;
+  --sp-surface: #ffffff;
+  --sp-accent: #0b4fd8;
+  --sp-accent-ink: #ffffff;
+  --sp-line: #8d9099;
+  --sp-space: 1rem;
+  --sp-radius: 6px;
+  --sp-column-min: 16rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sp-ink: #ffffff;
+    --sp-surface: #17181c;
+    --sp-ink-muted: #9fa2b2;
+    --sp-accent: #729ff8;
+    --sp-accent-ink: #17181c;
+  }
+}
+
+/*
+ * Where things sit. Five arrangements, and not one of them reorders anything.
+ *
+ * auto-fit with minmax against a *container* query, so a row narrows because its own space is
+ * narrow rather than because the window is — a grid inside a narrow column behaves like a narrow
+ * grid wherever that column happens to be. No breakpoints, and no CSS order property: wrapping
+ * keeps document order, which is the only reason this is safe to offer at all. See decision 69.
+ *
+ * No backticks anywhere in this block, and that is not style: this whole stylesheet is a template
+ * literal, so one would end it.
+ */
+/*
+ * Where the root landmarks sit. Four skeletons, and not one of them reorders anything.
+ *
+ * Wrapping flex rather than a grid, because a grid would need the header, the nav and the footer
+ * placed across the columns by line number -- and placement by line can reorder just as thoroughly
+ * as the order property can, which is why the test forbids both. A landmark with a basis of 100%
+ * takes a line of its own; main and the aside share the next one; and when there is no aside, main
+ * takes the whole line on its own, so the fallback falls out rather than being written.
+ *
+ * The side the rail appears on is decided by where the aside sits in the document. See decision 121.
+ */
+.sp-page-rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 calc(var(--sp-space) * 2.5);
+  max-width: calc(var(--sp-measure) + var(--sp-column-min) + var(--sp-space) * 2.5);
+}
+
+.sp-page-rail > :where(header, nav, footer) {
+  flex: 1 0 100%;
+}
+
+.sp-page-rail > main {
+  flex: 3 1 var(--sp-measure);
+  min-width: 0;
+}
+
+.sp-page-rail > aside {
+  flex: 1 1 var(--sp-column-min);
+  min-width: 0;
+}
+
+/*
+ * Full width, with the measure kept on the prose that needs it.
+ *
+ * On the direct children of main only. A paragraph inside an arrangement is not one of those, so
+ * this cannot fight the rule that takes the measure off a paragraph sitting in a row.
+ */
+.sp-page-wide {
+  max-width: none;
+  padding-inline: calc(var(--sp-space) * 2);
+}
+
+.sp-page-wide > main > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, dl, blockquote, pre) {
+  max-width: var(--sp-measure);
+}
+
+/* A wide page inside generous margins. */
+.sp-page-framed {
+  max-width: calc(var(--sp-measure) * 1.6);
+  padding: calc(var(--sp-space) * 3) calc(var(--sp-space) * 2);
+}
+
+.sp-arrange-columns {
+  container-type: inline-size;
+  display: grid;
+  gap: calc(var(--sp-space) * 1.5);
+  grid-template-columns: repeat(auto-fit, minmax(var(--sp-column-min), 1fr));
+  align-items: start;
+}
+
+/*
+ * Inside a row, a paragraph must not keep the page's reading measure: it would be a narrow column
+ * of text inside an already narrow column. The row's own width is the measure now.
+ */
+.sp-arrange-columns > * > :where(p, h2, h3, h4, h5, h6),
+.sp-arrange-columns > :where(p, h2, h3, h4, h5, h6) {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.sp-arrange-centred {
+  text-align: center;
+  margin-inline: auto;
+}
+
+/* Centred text that is more than a line or two is hard to read, so the measure stays. */
+.sp-arrange-centred > :where(p) {
+  margin-inline: auto;
+}
+
+.sp-arrange-inset {
+  padding: calc(var(--sp-space) * 2);
+  border-radius: var(--sp-radius);
+  background: var(--sp-surface);
+}
+
+.sp-arrange-full-width > * {
+  max-width: none;
+}
+
+/* Focus is never removed and never carried by colour alone. */
+:focus-visible {
+  outline: 3px solid var(--sp-accent);
+  outline-offset: 2px;
+}
+
+/*
+ * The skip link: off screen until it has focus, then the first thing on the page.
+ *
+ * Moved off screen rather than hidden. Both display:none and visibility:hidden take it out of
+ * the tab order, which removes the only thing it does — a skip link that cannot be focused is a
+ * line of markup pretending to be a feature. It keeps a real size, because a zero-sized focused
+ * element is announced by some screen readers and shown by none.
+ */
+.sp-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--sp-page);
+  color: var(--sp-link);
+  border: 2px solid var(--sp-link);
+  border-radius: 0 0 var(--sp-radius) 0;
+}
+
+.sp-skip:focus {
+  left: 0;
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+    color: #000;
+    background: #fff;
+  }
+
+  nav, form button, .sp-skip {
+    display: none;
+  }
+
+  /*
+   * Paper has no tabs to press, so every panel prints. Without this, an exported page that
+   * was enhanced into a tab list would print one panel and silently drop the rest.
+   */
+  [role="tablist"] {
+    display: none;
+  }
+
+  [role="tabpanel"][hidden],
+  [data-tab-title][hidden] {
+    display: block;
+  }
+
+  a::after {
+    content: " (" attr(href) ")";
+    font-size: 0.875em;
+  }
+}
+
+/* Anyone who has asked for less motion gets less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: var(--sp-measure);
+  padding: calc(var(--sp-space) * 2) var(--sp-space);
+  background: var(--sp-surface);
+  color: var(--sp-ink);
+  font-family: var(--sp-font-body);
+  font-size: var(--sp-text-size);
+  line-height: var(--sp-line-height);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: calc(var(--sp-space) * 1.75) 0 calc(var(--sp-space) * 0.5);
+  font-family: var(--sp-font-heading);
+  line-height: 1.25;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.125rem; }
+
+p, ul, ol, dl, blockquote, pre, table, figure, form {
+  margin: 0 0 var(--sp-space);
+}
+
+a {
+  color: var(--sp-accent);
+}
+
+header, nav, main, footer, section, article, aside, search {
+  display: block;
+}
+
+/*
+ * Keep the hidden attribute working.
+ *
+ * The rule above is an author rule, and an author rule beats the browser's own -- so without
+ * this, a section carrying hidden stays on screen. That is not academic: a tab panel is a
+ * section, and hiding the panels that are not selected is the whole of how tabs work.
+ */
+[hidden] {
+  display: none;
+}
+
+nav ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+nav li {
+  display: inline-block;
+  margin-right: var(--sp-space);
+}
+
+blockquote {
+  padding-left: var(--sp-space);
+  border-left: 4px solid var(--sp-line);
+  color: var(--sp-ink-muted);
+}
+
+pre {
+  padding: var(--sp-space);
+  overflow-x: auto;
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius);
+  background: color-mix(in srgb, var(--sp-ink) 4%, var(--sp-surface));
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding-bottom: calc(var(--sp-space) * 0.4);
+  color: var(--sp-ink-muted);
+  text-align: left;
+}
+
+th, td {
+  padding: calc(var(--sp-space) * 0.4) calc(var(--sp-space) * 0.6);
+  border: 1px solid var(--sp-line);
+  text-align: left;
+}
+
+th {
+  background: color-mix(in srgb, var(--sp-ink) 5%, var(--sp-surface));
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+figcaption {
+  color: var(--sp-ink-muted);
+  font-size: 0.9375rem;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--sp-line);
+}
+
+/* Forms. The markup is native, so these are element rules. */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--sp-space) * 0.25);
+  margin-bottom: var(--sp-space);
+}
+
+.form-field--checkbox {
+  flex-direction: row;
+  align-items: baseline;
+  gap: calc(var(--sp-space) * 0.5);
+}
+
+.form-field label {
+  font-weight: 600;
+}
+
+.form-field--checkbox label {
+  font-weight: 400;
+}
+
+input, select, textarea {
+  padding: calc(var(--sp-space) * 0.4) calc(var(--sp-space) * 0.5);
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius);
+  background: var(--sp-surface);
+  color: inherit;
+  font: inherit;
+}
+
+input[type="checkbox"], input[type="radio"] {
+  width: auto;
+}
+
+fieldset {
+  margin: 0 0 var(--sp-space);
+  padding: calc(var(--sp-space) * 0.5) calc(var(--sp-space) * 0.75) calc(var(--sp-space) * 0.75);
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius);
+}
+
+.form-choice {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--sp-space) * 0.5);
+}
+
+button {
+  padding: calc(var(--sp-space) * 0.45) calc(var(--sp-space) * 0.9);
+  border: 1px solid var(--sp-accent);
+  border-radius: var(--sp-radius);
+  background: var(--sp-accent);
+  color: var(--sp-accent-ink);
+  font: inherit;
+}
+
+/* Disclosures. Native elements, so these are element rules like everything above. */
+details {
+  margin: 0 0 var(--sp-space);
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius);
+}
+
+summary {
+  padding: calc(var(--sp-space) * 0.5) calc(var(--sp-space) * 0.75);
+  font-family: var(--sp-font-heading);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details > *:not(summary) {
+  margin-inline: calc(var(--sp-space) * 0.75);
+}
+
+.sp-accordion > details {
+  margin-bottom: calc(var(--sp-space) * 0.4);
+}
+
+/*
+ * Tabs. With scripting off the markup is a run of headed sections and wants nothing from
+ * here, so every rule below is written against the roles the runtime adds.
+ */
+.sp-tabs > [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--sp-space) * 0.25);
+  border-bottom: 1px solid var(--sp-line);
+}
+
+[role="tab"] {
+  padding: calc(var(--sp-space) * 0.4) calc(var(--sp-space) * 0.8);
+  border: 1px solid transparent;
+  border-radius: var(--sp-radius) var(--sp-radius) 0 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+/* The selected tab is marked by weight and an outline, never by colour alone. */
+[role="tab"][aria-selected="true"] {
+  border-color: var(--sp-line);
+  border-bottom-color: var(--sp-surface);
+  font-weight: 700;
+}
+
+[role="tabpanel"] {
+  padding-top: calc(var(--sp-space) * 0.5);
+}
+
+/* A dialog. The popover API shows, hides and dismisses it; this only gives it a box. */
+.sp-dialog {
+  max-width: min(32rem, 90vw);
+  margin: auto;
+  padding: var(--sp-space);
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius);
+  background: var(--sp-surface);
+  color: var(--sp-ink);
+}
+
+.sp-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+/*
+ * The details. Five closed vocabularies, in the elements half of the stylesheet, because this is
+ * exactly what a CSS framework is for -- an author who chose Bootstrap should get Bootstrap's tables
+ * rather than ours fighting them. The skeleton is the other way round, for the opposite reason.
+ *
+ * Every link answer keeps its underline. Colour alone is WCAG 1.4.1, and the closed list is the
+ * safeguard rather than a warning afterwards. See decision 124.
+ */
+.sp-nav-separated nav li + li {
+  border-inline-start: 1px solid var(--sp-line);
+  padding-inline-start: var(--sp-space);
+}
+
+.sp-nav-boxed nav li {
+  margin-inline-end: calc(var(--sp-space) * 0.4);
+}
+
+.sp-nav-boxed nav a {
+  display: inline-block;
+  padding: calc(var(--sp-space) * 0.3) calc(var(--sp-space) * 0.6);
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius);
+  text-decoration: none;
+}
+
+.sp-nav-boxed nav a[aria-current] {
+  border-color: var(--sp-accent);
+  font-weight: 700;
+}
+
+.sp-table-rows :where(th, td) {
+  border: 0;
+  border-bottom: 1px solid var(--sp-line);
+}
+
+.sp-table-striped :where(th, td) {
+  border: 0;
+}
+
+.sp-table-striped thead th {
+  border-bottom: 2px solid var(--sp-line);
+}
+
+.sp-table-striped tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--sp-ink) 4%, var(--sp-surface));
+}
+
+.sp-quote-mark blockquote {
+  padding-left: 0;
+  border-inline-start: 0;
+}
+
+.sp-quote-mark blockquote::before {
+  content: "\201C";
+  display: block;
+  color: var(--sp-ink-muted);
+  font-size: 3rem;
+  line-height: 0.6;
+}
+
+.sp-quote-inset blockquote {
+  padding-inline: calc(var(--sp-space) * 2);
+  border-inline-start: 0;
+}
+
+.sp-link-thick a {
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.15em;
+}
+
+.sp-link-offset a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.sp-heading-ruled h2 {
+  padding-bottom: calc(var(--sp-space) * 0.3);
+  border-bottom: 1px solid var(--sp-line);
+}
+
+.sp-heading-spaced :where(h1, h2, h3, h4, h5, h6) {
+  margin-top: calc(var(--sp-space) * 2.5);
+  letter-spacing: 0.01em;
+}
+
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Handover notes for portfolio</h1>
+      <p>These notes are for a developer who has to receive this site’s form submissions, or serve its pages from a framework. They were generated from the project by Serispa, so they describe what it publishes rather than what anyone intended.</p>
+      <p>They are not part of the website. Nothing here is secret — all of it is in the published HTML — but it is written for you and not for a visitor, which is why it is in a folder of its own.</p>
+      <h2>Forms</h2>
+      <p>Every form on the site, what it sends and where. The names below are the names the browser submits, which are not always the words a person reads on the page.</p>
+      <h3>Contact us</h3>
+      <p>On About, published at /info/about.html.</p>
+      <p>This form sends nowhere. It has no action and no method, so pressing it reloads the page it is on. Nothing receives it, and nothing is stored.</p>
+      <ul>
+        <li>First name — name first-name, type text, required, checked in the browser as at least 2 characters, at most 50 characters.</li>
+        <li>Last name — name last-name, type text, required.</li>
+        <li>What is your gender? — name what-is-your-gender, sent once, as one of the values below: male, female.</li>
+      </ul>
+      <h3>Contact us</h3>
+      <p>On Services, published at /info/services.html.</p>
+      <p>This form sends nowhere. It has no action and no method, so pressing it reloads the page it is on. Nothing receives it, and nothing is stored.</p>
+      <ul>
+        <li>First name — name first-name, type text, required, checked in the browser as at least 2 characters, at most 50 characters.</li>
+        <li>Last name — name last-name, type text, required.</li>
+        <li>What is your gender? — name what-is-your-gender, sent once, as one of the values below: male, female.</li>
+      </ul>
+      <h2>Addresses</h2>
+      <p>Which page is published where. A path ending in a slash is served by the index file inside it.</p>
+      <ul>
+        <li>Accessibility audit: Climate Watch Online — /info/index.html</li>
+        <li>About — /info/about.html</li>
+        <li>Services — /info/services.html</li>
+        <li>contact — /info/contact.html</li>
+        <li>None-technical Accessibility report on climate watch online — /none-technical-accessibility-report-on-climate-watch-online.html</li>
+      </ul>
+      <p>Stylesheets are in styles, scripts in scripts, images and files in assets, and typefaces in fonts. Every path a page writes climbs out of its own folder rather than starting from the root, so the site works when it is served from a subdirectory.</p>
+      <h2>What not to break</h2>
+      <p>These pages are built so that a person using a screen reader, a keyboard or a magnifier can use them. Each of the following is easy to undo by accident, and each one names what happens when it is.</p>
+      <ul>
+        <li>Every input has a label bound to it by id. A label that merely sits near a field is not bound to it, and a screen reader then announces an unlabelled field — the person is asked a question with no words.</li>
+        <li>There is exactly one main landmark per page, and the skip link at the top of the body points at its id. Remove the id and the first thing a keyboard user presses goes nowhere; add a second main and nothing can say which is the content.</li>
+        <li>The error summary on a form is built by the script when the form is submitted, and lists every problem at once with a link to each field. A page served without that script reports invalid fields one at a time, which makes a reader hunt — and a long form becomes a guessing game.</li>
+        <li>A region that receives fetched content exists in the page before anything replaces it. A region that arrives inside the fetched content announces nothing at all, because there was nothing there to change — and the page will look perfect to everyone who can see the new text appear.</li>
+        <li>Heading levels go down one at a time and describe the content under them. A heading chosen for its size is how a document loses its structure, and it is invisible to anyone looking at the page.</li>
+      </ul>
+      <p>This document does not say the site is accessible, and it cannot say that your changes will keep it so. An accessibility statement is a separate document and a separate claim.</p>
+    </main>
+  </body>
+</html>
