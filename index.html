@@ -4,567 +4,568 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Accessibility audit: Climate Watch Online — portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="styles/site.css">
   </head>
-  <body>
-    <main>
-      <h1>Accessibility audit: Climate Watch Online</h1>
-      <p>Two documents written for the accessibility report of the climate watch website: a none-technical one for the owners of the site who may not understand coding, and a technical one for developers, either for the team or someone with a technical background and who understands coding to use as a remediation document for improving upon the site base on the issues below. This document presents the accessibility report for climate watch africa in the technical pespective. It is recommended this report is handed to a developer for fixes. Site audited: <a href="https://climatewatchonline.com">https://climatewatchonline.com</a> Prepared for: Climate Watch africa Prepared by: Archebold Degraft Acquah Telephone: 0599868755 Email: anandegraft@gmail.comMethods: Both Automative and manual testing Date: 15 December 2026 Standard: WCAG 2.2, Levels A and AA</p>
-      <h2>What was examined, and how</h2>
-      <p>Two pages were examined in a real browser with the site's own scripts running:</p>
-      <ul>
-        <li>The home page, <a href="https://climatewatchonline.com">https://climatewatchonline.com</a></li>
-        <li>An article page, "Lofa Communities Face Growing Safe Drinking Water Shortage"</li>
+  <body class="mx-auto max-w-3xl px-4 py-8 bg-white text-slate-900">
+    <main class="mb-8">
+      <h1 class="mt-8 mb-3 text-3xl font-bold tracking-tight">Accessibility audit: Climate Watch Online</h1>
+      <p class="mb-4">Two documents written for the accessibility report of the climate watch website: a none-technical one for the owners of the site who may not understand coding, and a technical one for developers, either for the team or someone with a technical background and who understands coding to use as a remediation document for improving upon the site base on the issues below. This document presents the accessibility report for climate watch africa in the technical pespective. It is recommended this report is handed to a developer for fixes. Site audited: <a href="https://climatewatchonline.com" class="text-blue-700 underline underline-offset-2">https://climatewatchonline.com</a> Prepared for: Climate Watch africa Prepared by: Archebold Degraft Acquah Telephone: 0599868755 Email: anandegraft@gmail.comMethods: Both Automative and manual testing Date: 15 December 2026 Standard: WCAG 2.2, Levels A and AA</p>
+      <h2 class="mt-8 mb-3 text-2xl font-bold">What was examined, and how</h2>
+      <p class="mb-4">Two pages were examined in a real browser with the site's own scripts running:</p>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">The home page, <a href="https://climatewatchonline.com" class="text-blue-700 underline underline-offset-2">https://climatewatchonline.com</a></li>
+        <li class="mb-1">An article page, "Lofa Communities Face Growing Safe Drinking Water Shortage"</li>
       </ul>
-      <p>The method was inspection of the live page: the accessibility tree, the document
+      <p class="mb-4">The method was inspection of the live page: the accessibility tree, the document
 structure, computed styles, and measured colour values. Contrast over photographs was
 measured by sampling the actual image pixels behind the text and modelling the gradient
 overlay that sits on top of them, rather than estimated by eye.</p>
-      <p>Three limits are worth stating plainly, because an audit that hides its edges is worth
+      <p class="mb-4">Three limits are worth stating plainly, because an audit that hides its edges is worth
 less than one that names them.</p>
-      <ul>
-        <li>No assistive technology was driven. Nothing here is a report of how NVDA, JAWS or
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">No assistive technology was driven. Nothing here is a report of how NVDA, JAWS or
 VoiceOver actually sounded; it is a report of what the markup gives them to work with.</li>
-        <li>Only desktop width was tested in this first pass. Reflow is assessed in the addendum.</li>
-        <li>Two pages of a large site in this first pass. The contact, category and search pages are
+        <li class="mb-1">Only desktop width was tested in this first pass. Reflow is assessed in the addendum.</li>
+        <li class="mb-1">Two pages of a large site in this first pass. The contact, category and search pages are
 covered in the addendum.</li>
       </ul>
-      <h2>Summary</h2>
-      <p>Five failures were found at Level A and four at Level AA on the two pages in this
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Summary</h2>
+      <p class="mb-4">Five failures were found at Level A and four at Level AA on the two pages in this
 first pass. The addendum at the end of this report adds three more from a second pass over
 the contact, category and search pages, bringing the totals to seven at Level A and five at
 AA. A third addendum, prompted by an observation about the header, adds three more findings
 and widens one, giving final totals of seven at Level A and six at AA. The two most serious are a menu
 item that cannot be reached by keyboard at all, and an automatically scrolling headline
 strip that cannot be stopped. Both are Level A, and both affect every page on the site.</p>
-      <p>A good deal is already right, and that is recorded at the end rather than left unsaid.</p>
-      <p>One finding outside accessibility is included at the end because it is urgent and the
+      <p class="mb-4">A good deal is already right, and that is recorded at the end rather than left unsaid.</p>
+      <p class="mb-4">One finding outside accessibility is included at the end because it is urgent and the
 owner would want to know.</p>
-      <hr>
-      <h2>Level A failures</h2>
-      <h3>1. The Lifestyle menu cannot be opened with a keyboard</h3>
-      <p>Success Criterion 2.1.1 Keyboard, Level A.</p>
-      <p>The "Lifestyle" item in the main navigation has a submenu containing one entry, "Culture",
-pointing at <a href="https://climatewatchonline.com/category/culture/">https://climatewatchonline.com/category/culture/</a>. The submenu is held at
+      <hr class="my-8 border-t border-slate-300">
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Level A failures</h2>
+      <h3 class="mt-6 mb-2 text-xl font-semibold">1. The Lifestyle menu cannot be opened with a keyboard</h3>
+      <p class="mb-4">Success Criterion 2.1.1 Keyboard, Level A.</p>
+      <p class="mb-4">The "Lifestyle" item in the main navigation has a submenu containing one entry, "Culture",
+pointing at <a href="https://climatewatchonline.com/category/culture/" class="text-blue-700 underline underline-offset-2">https://climatewatchonline.com/category/culture/</a>. The submenu is held at
 visibility hidden and opacity zero, and it is revealed only by hovering a mouse over the
 parent. Focusing the parent link with a keyboard does not reveal it: the submenu stays
 hidden, and the "Culture" link cannot take focus when asked to.</p>
-      <p>That category appears nowhere else on either page examined. So a reader using a keyboard,
+      <p class="mb-4">That category appears nowhere else on either page examined. So a reader using a keyboard,
 a switch, or voice control has no route to it at all, while a mouse user does.</p>
-      <p>What to do: reveal the submenu on focus as well as on hover. In CSS that is adding
+      <p class="mb-4">What to do: reveal the submenu on focus as well as on hover. In CSS that is adding
 :focus-within beside the existing :hover rule on the parent list item. The submenu must
 also be able to receive focus, which means it cannot be hidden with visibility: hidden
 while a keyboard user is in the menu. Better still, make the parent a button carrying
 aria-expanded, so the menu announces whether it is open.</p>
-      <h3>2. The Trending News strip scrolls by itself and cannot be stopped</h3>
-      <p>Success Criterion 2.2.2 Pause, Stop, Hide, Level A.</p>
-      <p>The green strip across the top of every page scrolls its headlines continuously. The
+      <h3 class="mt-6 mb-2 text-xl font-semibold">2. The Trending News strip scrolls by itself and cannot be stopped</h3>
+      <p class="mb-4">Success Criterion 2.2.2 Pause, Stop, Hide, Level A.</p>
+      <p class="mb-4">The green strip across the top of every page scrolls its headlines continuously. The
 animation runs on an infinite loop with a cycle of roughly 135 seconds, which is far longer
 than the five seconds the criterion allows for unstoppable movement. There is no pause
 button, no stop control and no play control anywhere on the page.</p>
-      <p>This matters more than it looks. The strip holds twenty links, and they are moving targets:
+      <p class="mb-4">This matters more than it looks. The strip holds twenty links, and they are moving targets:
 somebody with a tremor, limited dexterity, or who simply reads slowly has to hit a link
 that is sliding away from them. For a reader with a vestibular condition or an attention
 difficulty, continuous motion beside the text they are trying to read is the thing that
 makes a page unusable.</p>
-      <p>The site does carry one prefers-reduced-motion rule, but it applies only to the contact
+      <p class="mb-4">The site does carry one prefers-reduced-motion rule, but it applies only to the contact
 form's loading spinner. The ticker is not covered by it.</p>
-      <p>What to do: add a visible pause control to the strip, labelled in text, reachable by
+      <p class="mb-4">What to do: add a visible pause control to the strip, labelled in text, reachable by
 keyboard. Then extend the existing prefers-reduced-motion block to stop the ticker
 animation for readers whose system asks for reduced motion. Those are two separate things
 and the criterion needs the first one; the second is what a reader who has already told
 their operating system they cannot cope with motion is entitled to expect.</p>
-      <h3>3. Sixty-one links on the home page have no accessible name</h3>
-      <p>Success Criteria 2.4.4 Link Purpose (In Context) and 4.1.2 Name, Role, Value, Level A.</p>
-      <p>Of 233 links on the home page, 61 have no accessible name once the title attribute is set
+      <h3 class="mt-6 mb-2 text-xl font-semibold">3. Sixty-one links on the home page have no accessible name</h3>
+      <p class="mb-4">Success Criteria 2.4.4 Link Purpose (In Context) and 4.1.2 Name, Role, Value, Level A.</p>
+      <p class="mb-4">Of 233 links on the home page, 61 have no accessible name once the title attribute is set
 aside. The article page has 17 of 76. They fall into four groups.</p>
-      <ul>
-        <li>Forty links with the class newsx-grid-image. These are the article thumbnails: empty
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">Forty links with the class newsx-grid-image. These are the article thumbnails: empty
 anchors carrying a background image, named only by a title attribute. A title is a
 weak last resort. It is not reliably announced, it never appears on a touch device, and a
 keyboard user never sees it.</li>
-        <li>Fourteen links with the class newsx-media-hover-link. These are completely empty. No
+        <li class="mb-1">Fourteen links with the class newsx-media-hover-link. These are completely empty. No
 text, no image, no title, no label. They exist to paint a gradient on hover, and they are
 focusable links. A keyboard user tabs onto them and hears "link" and nothing else.</li>
-        <li>Six social icon links, in the header and the footer, for Facebook, LinkedIn and YouTube.
+        <li class="mb-1">Six social icon links, in the header and the footer, for Facebook, LinkedIn and YouTube.
 The icon is drawn by an icon font, so there is no text and no image to describe. They
 announce as "link" with no indication of where they go.</li>
-        <li>One further empty link with no class.</li>
+        <li class="mb-1">One further empty link with no class.</li>
       </ul>
-      <p>Fifty-four of the sixty-one point at the same address as a named link in the same card. So
+      <p class="mb-4">Fifty-four of the sixty-one point at the same address as a named link in the same card. So
 each article card is three tab stops to one destination, two of them silent.</p>
-      <p>What to do, in order of value:</p>
-      <ul>
-        <li>Give the six social links real names. aria-label="Climate Watch on Facebook" and so on.
+      <p class="mb-4">What to do, in order of value:</p>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">Give the six social links real names. aria-label="Climate Watch on Facebook" and so on.
 This is the smallest change with the clearest benefit.</li>
-        <li>Remove the fourteen newsx-media-hover-link anchors from the tab order, or better, stop
+        <li class="mb-1">Remove the fourteen newsx-media-hover-link anchors from the tab order, or better, stop
 them being anchors. They are decoration; a gradient does not need to be a link. If the
 overlay must stay clickable, the honest fix is one link per card wrapping the whole card.</li>
-        <li>For the forty thumbnail links, prefer one link per card. If the thumbnail must remain a
+        <li class="mb-1">For the forty thumbnail links, prefer one link per card. If the thumbnail must remain a
 separate link, give it a real accessible name rather than a title.</li>
       </ul>
-      <h3>4. The article's main photograph is marked as decorative</h3>
-      <p>Success Criterion 1.1.1 Non-text Content, Level A.</p>
-      <p>On the article page, 13 of 15 images carry alt="", which declares them decorative and
+      <h3 class="mt-6 mb-2 text-xl font-semibold">4. The article's main photograph is marked as decorative</h3>
+      <p class="mb-4">Success Criterion 1.1.1 Non-text Content, Level A.</p>
+      <p class="mb-4">On the article page, 13 of 15 images carry alt="", which declares them decorative and
 tells a screen reader to say nothing about them. Among them is the article's featured
 photograph.</p>
-      <p>For a news site this is the wrong default. A photograph of women drawing water at a
+      <p class="mb-4">For a news site this is the wrong default. A photograph of women drawing water at a
 village pump carries information about the story; declaring it decorative removes that
 information from a reader who cannot see it. A thumbnail sitting immediately beside the
 headline it repeats is a fair candidate for alt=""; the featured image at the top of a
 story usually is not.</p>
-      <p>What to do: write alt text for the featured image of each article, describing what the
+      <p class="mb-4">What to do: write alt text for the featured image of each article, describing what the
 photograph shows rather than restating the headline. Where the photograph has a caption
 that already describes it, alt="" is then defensible.</p>
-      <h3>5. Two links go nowhere</h3>
-      <p>Success Criterion 4.1.2 Name, Role, Value, Level A, and a plain defect besides.</p>
-      <p>The YouTube social icon in both the header and the footer has href="#". It is announced
+      <h3 class="mt-6 mb-2 text-xl font-semibold">5. Two links go nowhere</h3>
+      <p class="mb-4">Success Criterion 4.1.2 Name, Role, Value, Level A, and a plain defect besides.</p>
+      <p class="mb-4">The YouTube social icon in both the header and the footer has href="#". It is announced
 as a link, it takes focus, and pressing it does nothing but jump to the top of the page.
 A control that announces itself as a link and is not one is the kind of silence that makes
 a reader think they have made a mistake.</p>
-      <p>What to do: point it at the real channel, or remove it until there is one.</p>
-      <hr>
-      <h2>Level AA failures</h2>
-      <h3>6. The brand green does not meet contrast for normal-size text</h3>
-      <p>Success Criterion 1.4.3 Contrast (Minimum), Level AA.</p>
-      <p>The site's green is rgb(25, 143, 50). Against white it measures 4.19 to 1, and against the
+      <p class="mb-4">What to do: point it at the real channel, or remove it until there is one.</p>
+      <hr class="my-8 border-t border-slate-300">
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Level AA failures</h2>
+      <h3 class="mt-6 mb-2 text-xl font-semibold">6. The brand green does not meet contrast for normal-size text</h3>
+      <p class="mb-4">Success Criterion 1.4.3 Contrast (Minimum), Level AA.</p>
+      <p class="mb-4">The site's green is rgb(25, 143, 50). Against white it measures 4.19 to 1, and against the
 pale grey page background rgb(238, 238, 245) it measures 3.62 to 1. Normal-size text needs
 4.5 to 1. The same 4.19 figure applies to white text placed on the green.</p>
-      <p>Measured instances:</p>
-      <ul>
-        <li>The "Home" navigation link, green on white, 19 pixels, 4.19 to 1.</li>
-        <li>"Skip to content", green on pale grey, 14 pixels, 3.62 to 1.</li>
-        <li>The ticker's headline text, white on green, 12 pixels, 4.19 to 1.</li>
-        <li>The clock and date in the strip, white on green, 13 pixels, 4.19 to 1.</li>
-        <li>The section chips such as "Business and Finance", white on green, 16 pixels, 4.19 to 1.</li>
+      <p class="mb-4">Measured instances:</p>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">The "Home" navigation link, green on white, 19 pixels, 4.19 to 1.</li>
+        <li class="mb-1">"Skip to content", green on pale grey, 14 pixels, 3.62 to 1.</li>
+        <li class="mb-1">The ticker's headline text, white on green, 12 pixels, 4.19 to 1.</li>
+        <li class="mb-1">The clock and date in the strip, white on green, 13 pixels, 4.19 to 1.</li>
+        <li class="mb-1">The section chips such as "Business and Finance", white on green, 16 pixels, 4.19 to 1.</li>
       </ul>
-      <p>Two further greys fail independently of the brand colour:</p>
-      <ul>
-        <li>Author bylines, rgb(142, 155, 167) on white, 13 pixels, 2.84 to 1. This is the worst
+      <p class="mb-4">Two further greys fail independently of the brand colour:</p>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">Author bylines, rgb(142, 155, 167) on white, 13 pixels, 2.84 to 1. This is the worst
 ordinary-text figure on the page.</li>
-        <li>Footer links such as "Contact us", rgb(103, 115, 126) on rgb(25, 25, 25), 14 pixels,
+        <li class="mb-1">Footer links such as "Contact us", rgb(103, 115, 126) on rgb(25, 25, 25), 14 pixels,
 3.63 to 1.</li>
       </ul>
-      <p>What to do: darken the green for text use. Keeping the same hue and lowering the lightness
+      <p class="mb-4">What to do: darken the green for text use. Keeping the same hue and lowering the lightness
 until it reaches 4.5 to 1 preserves the brand while fixing the measurement; roughly
 rgb(19, 112, 39) clears it on white. The green may stay as it is where it is only a
 background behind large text or a non-text element. The byline grey needs to go to about
 rgb(110, 122, 134) on white, and the footer link grey needs lightening rather than
 darkening, since it sits on near-black.</p>
-      <h3>7. White headlines over photographs fall below contrast in places</h3>
-      <p>Success Criterion 1.4.3 Contrast (Minimum), Level AA.</p>
-      <p>The large cards on the home page place white headlines directly over photographs. There is
+      <h3 class="mt-6 mb-2 text-xl font-semibold">7. White headlines over photographs fall below contrast in places</h3>
+      <p class="mb-4">Success Criterion 1.4.3 Contrast (Minimum), Level AA.</p>
+      <p class="mb-4">The large cards on the home page place white headlines directly over photographs. There is
 a gradient overlay, running from transparent at the top to 60 per cent black at the bottom
 at 85 per cent opacity, so the bottom of each card is darkened and the top is not.</p>
-      <p>These headlines are 26 and 32 pixels, which counts as large text, so the bar is 3 to 1
+      <p class="mb-4">These headlines are 26 and 32 pixels, which counts as large text, so the bar is 3 to 1
 rather than 4.5 to 1. Measuring the real pixels behind each headline with the gradient
 modelled in:</p>
-      <ul>
-        <li>"Lofa Communities Face Growing Safe Drinking Water Shortage": average 10.4 to 1, nothing
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">"Lofa Communities Face Growing Safe Drinking Water Shortage": average 10.4 to 1, nothing
 below the threshold. Passes.</li>
-        <li>"Africa's Water Crisis: Young People Demand a Seat at the Decision-Making Table": 7 per
+        <li class="mb-1">"Africa's Water Crisis: Young People Demand a Seat at the Decision-Making Table": 7 per
 cent of the headline area below 3 to 1, worst point 1.82 to 1.</li>
-        <li>"Ghana's Styrofoam Ban": 20 per cent of the headline area below 3 to 1, worst point
+        <li class="mb-1">"Ghana's Styrofoam Ban": 20 per cent of the headline area below 3 to 1, worst point
 1.33 to 1.</li>
-        <li>"Ghana's Solar Tax Exemption Risks Undermining Local Green Manufacturing": 27 per cent of
+        <li class="mb-1">"Ghana's Solar Tax Exemption Risks Undermining Local Green Manufacturing": 27 per cent of
 the headline area below 3 to 1, worst point 1.55 to 1.</li>
       </ul>
-      <p>Contrast has to be met across the text, not on average, so two of these four fail, and the
+      <p class="mb-4">Contrast has to be met across the text, not on average, so two of these four fail, and the
 third is marginal. The bylines over the same photographs were also measured and they pass.</p>
-      <p>The real problem is structural rather than specific to today's four photographs: the design
+      <p class="mb-4">The real problem is structural rather than specific to today's four photographs: the design
 has no guaranteed minimum. Whether a given headline passes depends on which photograph the
 editor uploads, so the page can pass today and fail tomorrow with no code change.</p>
-      <p>What to do: extend the gradient so it covers the full height of the text block rather than
+      <p class="mb-4">What to do: extend the gradient so it covers the full height of the text block rather than
 only the bottom of the card, or put a solid semi-transparent panel behind the headline.
 Either gives a floor that does not depend on the picture.</p>
-      <h3>8. Text in other languages is not marked as such</h3>
-      <p>Success Criterion 3.1.2 Language of Parts, Level AA.</p>
-      <p>The page declares lang="en-US" and exactly one element on the page carries a lang
+      <h3 class="mt-6 mb-2 text-xl font-semibold">8. Text in other languages is not marked as such</h3>
+      <p class="mb-4">Success Criterion 3.1.2 Language of Parts, Level AA.</p>
+      <p class="mb-4">The page declares lang="en-US" and exactly one element on the page carries a lang
 attribute, which is the html element itself. The ticker nevertheless contains headlines in
 German and Portuguese:</p>
-      <ul>
-        <li>"Сasino In Österreich Blackjack Online Bei Anmeldung Bonus"</li>
-        <li>"Zollverein Casino Login App Sign Up"</li>
-        <li>"Yaa Casino Primeira Aposta Grátis Online"</li>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">"Сasino In Österreich Blackjack Online Bei Anmeldung Bonus"</li>
+        <li class="mb-1">"Zollverein Casino Login App Sign Up"</li>
+        <li class="mb-1">"Yaa Casino Primeira Aposta Grátis Online"</li>
       </ul>
-      <p>A screen reader set to English will read the German and Portuguese with English
+      <p class="mb-4">A screen reader set to English will read the German and Portuguese with English
 pronunciation rules, which makes them close to unintelligible.</p>
-      <p>There is a second problem in the first of those. The opening letter is not a Latin capital
+      <p class="mb-4">There is a second problem in the first of those. The opening letter is not a Latin capital
 C. It is U+0421, the Cyrillic capital Es, which merely looks identical. A screen reader will
 switch voice or spell it out, and a search engine reads it as a different word entirely.</p>
-      <p>What to do: see finding 12 below, which addresses the cause rather than the symptom. Where
+      <p class="mb-4">What to do: see finding 12 below, which addresses the cause rather than the symptom. Where
 genuinely multilingual content is published in future, mark it with a lang attribute on
 the element that holds it.</p>
-      <h3>9. The search box loses its focus indicator</h3>
-      <p>Success Criterion 2.4.7 Focus Visible, Level AA.</p>
-      <p>A stylesheet rule removes the focus ring from the header search field:</p>
-      <pre>.newsx-header-search input:focus,
+      <h3 class="mt-6 mb-2 text-xl font-semibold">9. The search box loses its focus indicator</h3>
+      <p class="mb-4">Success Criterion 2.4.7 Focus Visible, Level AA.</p>
+      <p class="mb-4">A stylesheet rule removes the focus ring from the header search field:</p>
+      <pre class="mb-4 overflow-x-auto rounded border border-slate-300 bg-slate-50 p-4 text-sm">.newsx-header-search input:focus,
 .newsx-header-search input:focus-visible { outline: none; }</pre>
-      <p>Nothing replaces it. There is no border change, no box shadow and no background change, so a
+      <p class="mb-4">Nothing replaces it. There is no border change, no box shadow and no background change, so a
 keyboard user who tabs into the search box has no way to see where they are.</p>
-      <p>Elsewhere the site leaves the browser's default focus ring in place, which is the right
+      <p class="mb-4">Elsewhere the site leaves the browser's default focus ring in place, which is the right
 choice and works.</p>
-      <p>What to do: delete the rule, or replace it with a visible indicator of your own. If you
+      <p class="mb-4">What to do: delete the rule, or replace it with a visible indicator of your own. If you
 replace it, the indicator needs 3 to 1 contrast against what is behind it, which is
 Success Criterion 1.4.11 Non-text Contrast.</p>
-      <h3>10. Heading levels skip, and the home page has no level-one heading</h3>
-      <p>Success Criterion 1.3.1 Info and Relationships, Level A, for the skips.</p>
-      <p>On the home page the headings run from level 3 to level 5 three times, with no level 4
+      <h3 class="mt-6 mb-2 text-xl font-semibold">10. Heading levels skip, and the home page has no level-one heading</h3>
+      <p class="mb-4">Success Criterion 1.3.1 Info and Relationships, Level A, for the skips.</p>
+      <p class="mb-4">On the home page the headings run from level 3 to level 5 three times, with no level 4
 between them. On the article page there is a jump from level 1 straight to level 4.</p>
-      <p>A screen reader user navigates a page by its headings, and the levels are how they
+      <p class="mb-4">A screen reader user navigates a page by its headings, and the levels are how they
 understand what sits inside what. A skipped level tells them a section has been nested under
 something that is not there.</p>
-      <p>Separately, and recorded honestly as a strong recommendation rather than a formal failure:
+      <p class="mb-4">Separately, and recorded honestly as a strong recommendation rather than a formal failure:
 the home page has 48 headings and not one of them is a level-one heading. No WCAG success
 criterion requires an h1, so this is not a conformance failure. It is, however, the first
 thing most screen reader users look for to learn what a page is, and the article page gets
 it right, so the home page is the odd one out.</p>
-      <p>What to do: give the home page a level-one heading. It may be visually hidden if the design
+      <p class="mb-4">What to do: give the home page a level-one heading. It may be visually hidden if the design
 has no room for it. Then renumber the lower headings so no level is skipped.</p>
-      <hr>
-      <h2>Improvements where nothing is strictly failing</h2>
-      <p>These are not conformance failures. They are the difference between a site that passes and
+      <hr class="my-8 border-t border-slate-300">
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Improvements where nothing is strictly failing</h2>
+      <p class="mb-4">These are not conformance failures. They are the difference between a site that passes and
 a site that is pleasant to use.</p>
-      <h3>11a. Every article card costs three tab stops</h3>
-      <p>Covered under finding 3 as a naming failure, but worth stating as an experience problem in
+      <h3 class="mt-6 mb-2 text-xl font-semibold">11a. Every article card costs three tab stops</h3>
+      <p class="mb-4">Covered under finding 3 as a naming failure, but worth stating as an experience problem in
 its own right. With roughly twenty cards on the home page, a keyboard user presses Tab sixty
 times to walk the article list, and forty of those presses land on links that go where the
 previous one went. Even after every link is correctly named, this is wearying. One link per
 card is the right shape.</p>
-      <h3>11b. Six links read only "Read More"</h3>
-      <p>Success Criterion 2.4.4 is satisfied, because the surrounding card supplies the context.
+      <h3 class="mt-6 mb-2 text-xl font-semibold">11b. Six links read only "Read More"</h3>
+      <p class="mb-4">Success Criterion 2.4.4 is satisfied, because the surrounding card supplies the context.
 Success Criterion 2.4.9 Link Purpose (Link Only) is Level AAA and is not met. Many screen
 reader users pull up a list of a page's links and read it out of context, and six identical
 "Read More" entries tell them nothing. Appending the article title in visually hidden text
 fixes it without changing the design.</p>
-      <h3>11c. Seven links open a new window without saying so</h3>
-      <p>None of the seven warns the reader, in its text or in a title. Success Criterion 3.2.5 is
+      <h3 class="mt-6 mb-2 text-xl font-semibold">11c. Seven links open a new window without saying so</h3>
+      <p class="mb-4">None of the seven warns the reader, in its text or in a title. Success Criterion 3.2.5 is
 Level AAA, so this is not a failure at AA. It is still disorienting, particularly for a
 screen reader user, for whom the Back button silently stops working.</p>
-      <h3>11d. The dropdown does not announce its state</h3>
-      <p>The "Lifestyle" parent carries neither aria-expanded nor aria-haspopup. Once finding 1
+      <h3 class="mt-6 mb-2 text-xl font-semibold">11d. The dropdown does not announce its state</h3>
+      <p class="mb-4">The "Lifestyle" parent carries neither aria-expanded nor aria-haspopup. Once finding 1
 is fixed and the menu can be opened by keyboard, these are what tell a screen reader that
 the menu exists and whether it is currently open.</p>
-      <h3>11e. Reduced motion is honoured in one place only</h3>
-      <p>The site already has a prefers-reduced-motion block, which shows the theme understands the
+      <h3 class="mt-6 mb-2 text-xl font-semibold">11e. Reduced motion is honoured in one place only</h3>
+      <p class="mb-4">The site already has a prefers-reduced-motion block, which shows the theme understands the
 idea. It covers the contact form's spinner and nothing else. Extending it to the ticker, and
 to any other animation added later, is a small change.</p>
-      <hr>
-      <h2>What the site already gets right</h2>
-      <p>Worth recording, both because it is true and because it should not be undone by accident:</p>
-      <ul>
-        <li>The skip link is present, it points at a target that exists, and it becomes visible when
+      <hr class="my-8 border-t border-slate-300">
+      <h2 class="mt-8 mb-3 text-2xl font-bold">What the site already gets right</h2>
+      <p class="mb-4">Worth recording, both because it is true and because it should not be undone by accident:</p>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">The skip link is present, it points at a target that exists, and it becomes visible when
 it receives focus. Many sites get the first two right and the third wrong.</li>
-        <li>The landmark structure is correct and complete: one main, one header, one footer,
+        <li class="mb-1">The landmark structure is correct and complete: one main, one header, one footer,
 navigation, complementary regions and a search region.</li>
-        <li>There are no duplicate element IDs anywhere on either page.</li>
-        <li>There is no positive tabindex, so the tab order follows the document.</li>
-        <li>The viewport meta tag does not block zooming. There is no user-scalable=no and no
+        <li class="mb-1">There are no duplicate element IDs anywhere on either page.</li>
+        <li class="mb-1">There is no positive tabindex, so the tab order follows the document.</li>
+        <li class="mb-1">The viewport meta tag does not block zooming. There is no user-scalable=no and no
 maximum-scale, so a reader can pinch to enlarge.</li>
-        <li>Page titles are descriptive and unique, and the article title puts the article name before
+        <li class="mb-1">Page titles are descriptive and unique, and the article title puts the article name before
 the site name, which is the right order.</li>
-        <li>The document language is declared.</li>
-        <li>The search field has a label and the search button has an accessible name.</li>
-        <li>No text container uses a fixed height with hidden overflow, and nothing is line-clamped,
+        <li class="mb-1">The document language is declared.</li>
+        <li class="mb-1">The search field has a label and the search button has an accessible name.</li>
+        <li class="mb-1">No text container uses a fixed height with hidden overflow, and nothing is line-clamped,
 so increasing text spacing will not cut text off. That is Success Criterion 1.4.12 met by
 construction.</li>
-        <li>Every image carries an alt attribute. The judgement about which should be empty is
+        <li class="mb-1">Every image carries an alt attribute. The judgement about which should be empty is
 questioned in finding 4, but no image is missing the attribute altogether, which is the
 more common fault.</li>
-        <li>Outside the ticker, the page does not scroll horizontally at desktop width.</li>
+        <li class="mb-1">Outside the ticker, the page does not scroll horizontally at desktop width.</li>
       </ul>
-      <hr>
-      <h2>Outside accessibility, and urgent</h2>
-      <p>This is not a WCAG matter and it is the most serious thing found.</p>
-      <p>The site is publishing casino spam under its own domain. These pages are live on
+      <hr class="my-8 border-t border-slate-300">
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Outside accessibility, and urgent</h2>
+      <p class="mb-4">This is not a WCAG matter and it is the most serious thing found.</p>
+      <p class="mb-4">The site is publishing casino spam under its own domain. These pages are live on
 climatewatchonline.com and they appear in the Trending News ticker on every page of the
 site:</p>
-      <ul>
-        <li>/sasino-in-osterreich-blackjack-online-bei-anmeldung-bonus/</li>
-        <li>/zollverein-casino-login-app-sign-up/</li>
-        <li>/yaa-casino-primeira-aposta-gratis-online/</li>
-        <li>/x7-casino-no-deposit-bonus-100-free-spins/</li>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">/sasino-in-osterreich-blackjack-online-bei-anmeldung-bonus/</li>
+        <li class="mb-1">/zollverein-casino-login-app-sign-up/</li>
+        <li class="mb-1">/yaa-casino-primeira-aposta-gratis-online/</li>
+        <li class="mb-1">/x7-casino-no-deposit-bonus-100-free-spins/</li>
       </ul>
-      <p>Four of the twenty headlines in the ticker are these. The Cyrillic letter substituted into
+      <p class="mb-4">Four of the twenty headlines in the ticker are these. The Cyrillic letter substituted into
 "Сasino" is a well-known trick for evading keyword filters, and the mixture of German,
 Portuguese and English gambling pages on a Ghanaian climate journalism site is the
 signature of an SEO spam injection into a WordPress installation, not of an editorial
 decision.</p>
-      <p>What to do, and it is worth doing before the accessibility work:</p>
-      <ul>
-        <li>Treat the installation as compromised until shown otherwise. Change the passwords of every
+      <p class="mb-4">What to do, and it is worth doing before the accessibility work:</p>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">Treat the installation as compromised until shown otherwise. Change the passwords of every
 administrator account, and look for accounts nobody recognises.</li>
-        <li>Audit installed plugins and themes, and remove anything unrecognised or abandoned.</li>
-        <li>Find and delete the injected posts, then check for scheduled posts and draft posts of the
+        <li class="mb-1">Audit installed plugins and themes, and remove anything unrecognised or abandoned.</li>
+        <li class="mb-1">Find and delete the injected posts, then check for scheduled posts and draft posts of the
 same kind.</li>
-        <li>Check the site in Google Search Console for a manual action. A news organisation whose
+        <li class="mb-1">Check the site in Google Search Console for a manual action. A news organisation whose
 credibility is its product does not want to be delisted for hosting gambling spam.</li>
       </ul>
-      <hr>
-      <h2>Suggested order of work</h2>
-      <ol>
-        <li>The security problem, because it is the only one that gets worse while you wait.</li>
-        <li>The keyboard trap on the Lifestyle menu, finding 1. One CSS rule.</li>
-        <li>Names for the six social links, finding 3. A few minutes.</li>
-        <li>The ticker pause control, finding 2.</li>
-        <li>The focus ring on the search box, finding 9. Delete one rule.</li>
-        <li>The brand green and the two greys, finding 6.</li>
-        <li>The card link structure, findings 3 and 11a, which is the largest change and fixes the
+      <hr class="my-8 border-t border-slate-300">
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Suggested order of work</h2>
+      <ol class="mb-4 ml-6 list-decimal">
+        <li class="mb-1">The security problem, because it is the only one that gets worse while you wait.</li>
+        <li class="mb-1">The keyboard trap on the Lifestyle menu, finding 1. One CSS rule.</li>
+        <li class="mb-1">Names for the six social links, finding 3. A few minutes.</li>
+        <li class="mb-1">The ticker pause control, finding 2.</li>
+        <li class="mb-1">The focus ring on the search box, finding 9. Delete one rule.</li>
+        <li class="mb-1">The brand green and the two greys, finding 6.</li>
+        <li class="mb-1">The card link structure, findings 3 and 11a, which is the largest change and fixes the
 most at once.</li>
-        <li>The gradient over the hero cards, finding 7.</li>
-        <li>Heading levels and the home page level-one heading, finding 10.</li>
-        <li>Featured image alt text, finding 4, which is editorial rather than technical and is
+        <li class="mb-1">The gradient over the hero cards, finding 7.</li>
+        <li class="mb-1">Heading levels and the home page level-one heading, finding 10.</li>
+        <li class="mb-1">Featured image alt text, finding 4, which is editorial rather than technical and is
 ongoing rather than a one-off fix.</li>
       </ol>
-      <hr>
-      <h1>Addendum: second pass</h1>
-      <p>Date: 15 December 2026</p>
-      <p>This pass closes the three gaps named at the top of the report. It covers the contact page,
+      <hr class="my-8 border-t border-slate-300">
+      <h1 class="mt-8 mb-3 text-3xl font-bold tracking-tight">Addendum: second pass</h1>
+      <p class="mb-4">Date: 15 December 2026</p>
+      <p class="mb-4">This pass closes the three gaps named at the top of the report. It covers the contact page,
 a category page and the search results page, and it tests reflow at narrow width.</p>
-      <p>Pages added: <a href="https://climatewatchonline.com/contact/">https://climatewatchonline.com/contact/</a>,
-<a href="https://climatewatchonline.com/category/local-news/">https://climatewatchonline.com/category/local-news/</a>, and
-<a href="https://climatewatchonline.com/?s=water">https://climatewatchonline.com/?s=water</a></p>
-      <p>One limit from the first pass still stands: no assistive technology was driven. A second is
+      <p class="mb-4">Pages added: <a href="https://climatewatchonline.com/contact/" class="text-blue-700 underline underline-offset-2">https://climatewatchonline.com/contact/</a>,
+<a href="https://climatewatchonline.com/category/local-news/" class="text-blue-700 underline underline-offset-2">https://climatewatchonline.com/category/local-news/</a>, and
+<a href="https://climatewatchonline.com/?s=water" class="text-blue-700 underline underline-offset-2">https://climatewatchonline.com/?s=water</a></p>
+      <p class="mb-4">One limit from the first pass still stands: no assistive technology was driven. A second is
 now narrowed rather than closed — the narrowest viewport the emulator would give was 350 CSS
 pixels rather than 320. No element on the page declares a minimum width above 320 pixels, so
 the behaviour at 320 is very unlikely to differ, but it was not observed directly.</p>
-      <p>Three further failures were found, and several things were checked and found sound.</p>
-      <h2>Finding 12. Reflow loses content at narrow width</h2>
-      <p>Success Criterion 1.4.10 Reflow, Level AA.</p>
-      <p>This fails, but not for the reason it usually does. The page does <strong>not</strong> require horizontal
+      <p class="mb-4">Three further failures were found, and several things were checked and found sound.</p>
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Finding 12. Reflow loses content at narrow width</h2>
+      <p class="mb-4">Success Criterion 1.4.10 Reflow, Level AA.</p>
+      <p class="mb-4">This fails, but not for the reason it usually does. The page does <strong>not</strong> require horizontal
 scrolling at narrow width: the document's scroll width equalled the viewport exactly, and no
 element declares a minimum width that would break it. The layout is fluid and that part is
 well done.</p>
-      <p>What fails is that content is cut off and cannot be recovered.</p>
-      <p>The smaller article cards are 155 pixels tall with overflow: hidden. The text block inside
+      <p class="mb-4">What fails is that content is cut off and cannot be recovered.</p>
+      <p class="mb-4">The smaller article cards are 155 pixels tall with overflow: hidden. The text block inside
 them is 216 pixels tall and is bottom-aligned, because the overlay uses
 justify-content: flex-end. The result is that 115 pixels of text — the first two lines —
 sit above the top of the card and are clipped away.</p>
-      <p>Measured on the home page at 350 pixels wide:</p>
-      <ul>
-        <li>The headline "Africa's Water Crisis: Young People Demand a Seat at the Decision-Making
+      <p class="mb-4">Measured on the home page at 350 pixels wide:</p>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">The headline "Africa's Water Crisis: Young People Demand a Seat at the Decision-Making
 Table" renders as "Demand a Seat at the Decision-Making Table". The subject of the
 sentence is gone.</li>
-        <li>The headline "Ghana's Styrofoam Ban: Can Food Vendors Afford the Change as Legal Questions
+        <li class="mb-1">The headline "Ghana's Styrofoam Ban: Can Food Vendors Afford the Change as Legal Questions
 and EPA Readiness Concerns Emerge?" renders as "Questions and EPA Readiness Concerns
 Emerge?". 180 pixels were clipped from this one.</li>
-        <li>Both cards also lose their category chips and their author name.</li>
+        <li class="mb-1">Both cards also lose their category chips and their author name.</li>
       </ul>
-      <p>Fifteen elements across the page are affected.</p>
-      <p>A nuance worth stating, because it changes who is harmed. The text is present in the DOM, so
+      <p class="mb-4">Fifteen elements across the page are affected.</p>
+      <p class="mb-4">A nuance worth stating, because it changes who is harmed. The text is present in the DOM, so
 a screen reader reads the whole headline correctly. The people affected are sighted readers
 on a phone, and anyone who enlarges text or zooms the page — which is to say, readers with
 low vision, the group Reflow exists to protect.</p>
-      <p>What to do: let the card grow to fit its text. Replacing the fixed height with a minimum
+      <p class="mb-4">What to do: let the card grow to fit its text. Replacing the fixed height with a minimum
 height, or removing overflow: hidden from the card at narrow widths, resolves it. If the
 cards must stay a uniform height, the headline needs to be clamped from the bottom with an
 ellipsis rather than overflowing off the top, so that what remains is the beginning of the
 sentence rather than the end of it.</p>
-      <h2>Finding 13. The mobile menu button is not a button</h2>
-      <p>Success Criterion 4.1.2 Name, Role, Value, Level A.</p>
-      <p>The "Main Menu" control that appears at narrow width is a div carrying tabindex="0". It
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Finding 13. The mobile menu button is not a button</h2>
+      <p class="mb-4">Success Criterion 4.1.2 Name, Role, Value, Level A.</p>
+      <p class="mb-4">The "Main Menu" control that appears at narrow width is a div carrying tabindex="0". It
 has no role, no aria-expanded, no aria-controls and no aria-label.</p>
-      <p>To be fair to it, two things work. It can take focus, and pressing Enter does open the menu —
+      <p class="mb-4">To be fair to it, two things work. It can take focus, and pressing Enter does open the menu —
 I tested this, and the menu panel went from display: none to open. So it is operable by
 keyboard, and this is not the catastrophe it first looked like.</p>
-      <p>What does not work is what it says about itself. A screen reader announces it as plain text,
+      <p class="mb-4">What does not work is what it says about itself. A screen reader announces it as plain text,
 because it has no role. Nothing tells the reader it can be activated, and nothing ever tells
 them whether the menu is currently open or shut. This is the whole navigation of the site on
 every phone.</p>
-      <p>What to do: make it a &lt;button type="button"&gt;. That supplies the role, the Enter and Space
+      <p class="mb-4">What to do: make it a &lt;button type="button"&gt;. That supplies the role, the Enter and Space
 handling and the focus behaviour at no cost. Then add aria-expanded, toggled between
 false and true as the menu opens and closes, and point aria-controls at the menu's id.</p>
-      <h2>Finding 14. The "next page" link on category pages has no name</h2>
-      <p>Success Criteria 2.4.4 Link Purpose (In Context) and 4.1.2 Name, Role, Value, Level A.</p>
-      <p>On the category page there is a link with the class newsx-next and no accessible name — no
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Finding 14. The "next page" link on category pages has no name</h2>
+      <p class="mb-4">Success Criteria 2.4.4 Link Purpose (In Context) and 4.1.2 Name, Role, Value, Level A.</p>
+      <p class="mb-4">On the category page there is a link with the class newsx-next and no accessible name — no
 text, no image with alternative text, no label. It is the control for moving to the next page
 of articles, and it announces as "link" and nothing more.</p>
-      <p>This is the same fault as finding 3 but it deserves separating, because the consequence is
+      <p class="mb-4">This is the same fault as finding 3 but it deserves separating, because the consequence is
 different. An unnamed thumbnail is a nuisance beside a headline that is named. An unnamed
 pagination control is the only route to the rest of the category, and a reader who cannot
 tell what it is has no way to go further.</p>
-      <p>What to do: aria-label="Next page", or visible text.</p>
-      <h2>Finding 1 also applies at narrow width</h2>
-      <p>The Lifestyle submenu failure reported in the first pass is not a desktop-only problem. Inside
+      <p class="mb-4">What to do: aria-label="Next page", or visible text.</p>
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Finding 1 also applies at narrow width</h2>
+      <p class="mb-4">The Lifestyle submenu failure reported in the first pass is not a desktop-only problem. Inside
 the open mobile menu the "Culture" item is still held at visibility: hidden and still cannot
 take focus. There is no width at which a keyboard user can reach that category.</p>
-      <h2>Heading levels skip on every page type</h2>
-      <p>Finding 10 in the first pass is confirmed as site-wide rather than particular to the two pages
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Heading levels skip on every page type</h2>
+      <p class="mb-4">Finding 10 in the first pass is confirmed as site-wide rather than particular to the two pages
 first examined:</p>
-      <ul>
-        <li>Contact page: level 1 to level 3, then level 3 to level 5.</li>
-        <li>Category page: level 1 to level 3, then level 3 to level 5.</li>
-        <li>Search results: level 1 to level 3.</li>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">Contact page: level 1 to level 3, then level 3 to level 5.</li>
+        <li class="mb-1">Category page: level 1 to level 3, then level 3 to level 5.</li>
+        <li class="mb-1">Search results: level 1 to level 3.</li>
       </ul>
-      <p>Each of these pages does have a correct, descriptive level-one heading. The home page remains
+      <p class="mb-4">Each of these pages does have a correct, descriptive level-one heading. The home page remains
 the only one without.</p>
-      <h2>What this pass found to be sound</h2>
-      <p>The contact page is the best-built part of the site, and that is worth saying as plainly as
+      <h2 class="mt-8 mb-3 text-2xl font-bold">What this pass found to be sound</h2>
+      <p class="mb-4">The contact page is the best-built part of the site, and that is worth saying as plainly as
 the faults are.</p>
-      <ul>
-        <li>All three form fields have real wrapping labels: "Your name", "Your email" and
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">All three form fields have real wrapping labels: "Your name", "Your email" and
 "Your message (optional)". Marking the optional field rather than the required ones is a
 sensible convention and the required attribute is set on the other two, so a screen
 reader announces them correctly.</li>
-        <li>The name and email fields carry autocomplete="name" and autocomplete="email". That
+        <li class="mb-1">The name and email fields carry autocomplete="name" and autocomplete="email". That
 satisfies Success Criterion 1.3.5 Identify Input Purpose at Level AA, which a great many
 sites miss, and it means a reader whose browser fills forms for them can use this one.</li>
-        <li>The form has a role="status" region with aria-live="polite" that exists in the page,
+        <li class="mb-1">The form has a role="status" region with aria-live="polite" that exists in the page,
 empty, before any message arrives. That is the correct pattern, and the one most often got
 wrong — a region that arrives already containing its message is never announced.</li>
-        <li>aria-invalid is present and managed on each field.</li>
-        <li>The submit button takes its accessible name from its value attribute and announces as
+        <li class="mb-1">aria-invalid is present and managed on each field.</li>
+        <li class="mb-1">The submit button takes its accessible name from its value attribute and announces as
 "Submit".</li>
-        <li>The spam honeypot deserves a specific mention, because it is the kind of thing that
+        <li class="mb-1">The spam honeypot deserves a specific mention, because it is the kind of thing that
 commonly locks blind users out of a contact form without anyone noticing. Here the
 Akismet honeypot textarea sits inside a container with display: none, so it is removed
 from the accessibility tree entirely, takes no focus and has zero size. A screen reader
 user cannot trip it. This was checked specifically and it is correct.</li>
       </ul>
-      <p>Elsewhere:</p>
-      <ul>
-        <li>The category page and the search results page both have a correct, unique, descriptive
+      <p class="mb-4">Elsewhere:</p>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">The category page and the search results page both have a correct, unique, descriptive
 level-one heading and page title. The search page's title names the term searched for.</li>
-        <li>The search results page states "Showing 216 results for your search" as ordinary text.
+        <li class="mb-1">The search results page states "Showing 216 results for your search" as ordinary text.
 There is no live region, and none is needed, because searching here loads a new page — the
 heading and the count are read on arrival.</li>
-        <li>No element anywhere declares a minimum width above 320 pixels, and no horizontal scrolling
+        <li class="mb-1">No element anywhere declares a minimum width above 320 pixels, and no horizontal scrolling
 is required at narrow width.</li>
       </ul>
-      <h2>One nit</h2>
-      <p>The contact page has a &lt;fieldset class="hidden-fields-container"&gt; with no &lt;legend&gt;. It
+      <h2 class="mt-8 mb-3 text-2xl font-bold">One nit</h2>
+      <p class="mb-4">The contact page has a &lt;fieldset class="hidden-fields-container"&gt; with no &lt;legend&gt;. It
 contains only hidden inputs, so nothing perceivable is grouped by it and no reader is
 affected. It is listed only so that it is not reported later as something missed. Either add
 a legend or use a &lt;div&gt;.</p>
-      <h2>Revised totals</h2>
-      <p>Across the five pages examined: seven failures at Level A and five at Level AA.</p>
-      <p>The suggested order of work in the first pass still holds, with three insertions:</p>
-      <ul>
-        <li>Finding 13, the mobile menu button, belongs immediately after finding 1. It is a one-element
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Revised totals</h2>
+      <p class="mb-4">Across the five pages examined: seven failures at Level A and five at Level AA.</p>
+      <p class="mb-4">The suggested order of work in the first pass still holds, with three insertions:</p>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">Finding 13, the mobile menu button, belongs immediately after finding 1. It is a one-element
 change and it affects every phone visitor.</li>
-        <li>Finding 14, the unnamed next-page link, belongs beside finding 3, as part of the same pass
+        <li class="mb-1">Finding 14, the unnamed next-page link, belongs beside finding 3, as part of the same pass
 over link naming.</li>
-        <li>Finding 12, the clipped headlines, belongs just after the contrast work. It is the most
+        <li class="mb-1">Finding 12, the clipped headlines, belongs just after the contrast work. It is the most
 visible defect on the site to an ordinary reader on a phone, accessibility aside.</li>
       </ul>
-      <hr>
-      <h1>Addendum: third pass, on header source order</h1>
-      <p>Date: 15 December 2026</p>
-      <p>This pass was observed that the header presents Trending, then search, then navigation, and that navigation ought to come first.</p>
-      <p>The observation is correct as to fact. The header has three sections and they are in the
+      <hr class="my-8 border-t border-slate-300">
+      <h1 class="mt-8 mb-3 text-3xl font-bold tracking-tight">Addendum: third pass, on header source order</h1>
+      <p class="mb-4">Date: 15 December 2026</p>
+      <p class="mb-4">This pass was observed that the header presents Trending, then search, then navigation, and that navigation ought to come first.</p>
+      <p class="mb-4">The observation is correct as to fact. The header has three sections and they are in the
 source in this order:</p>
-      <ol>
-        <li>newsx-top-section-wrap, the Trending News ticker</li>
-        <li>newsx-middle-section-wrap, the social icons, the logo and the search landmark</li>
-        <li>newsx-bottom-section-wrap, the navigation landmark</li>
+      <ol class="mb-4 ml-6 list-decimal">
+        <li class="mb-1">newsx-top-section-wrap, the Trending News ticker</li>
+        <li class="mb-1">newsx-middle-section-wrap, the social icons, the logo and the search landmark</li>
+        <li class="mb-1">newsx-bottom-section-wrap, the navigation landmark</li>
       </ol>
-      <p>Examining it turned up three things that were not in the first two passes, and corrected the
+      <p class="mb-4">Examining it turned up three things that were not in the first two passes, and corrected the
 scope of one finding that was. The ordering question itself is answered at the end, and the
 answer is more qualified than the findings around it.</p>
-      <h2>Finding 15. The ticker puts twenty tab stops in front of the navigation</h2>
-      <p>A keyboard user who does not take the skip link reaches the first navigation link, "Home",
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Finding 15. The ticker puts twenty tab stops in front of the navigation</h2>
+      <p class="mb-4">A keyboard user who does not take the skip link reaches the first navigation link, "Home",
 on the <strong>twenty-ninth</strong> press of Tab. The sequence is:</p>
-      <ul>
-        <li>Stop 1: "Skip to content"</li>
-        <li>Stops 2 to 21: twenty ticker headlines, four of which are the casino spam from finding 11</li>
-        <li>Stops 22 to 28: the social icons, the logo and the search control, all unnamed</li>
-        <li>Stop 29: "Home", the first real navigation link</li>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">Stop 1: "Skip to content"</li>
+        <li class="mb-1">Stops 2 to 21: twenty ticker headlines, four of which are the casino spam from finding 11</li>
+        <li class="mb-1">Stops 22 to 28: the social icons, the logo and the search control, all unnamed</li>
+        <li class="mb-1">Stop 29: "Home", the first real navigation link</li>
       </ul>
-      <p>This is not a conformance failure by itself, and it is recorded here as a finding because of
+      <p class="mb-4">This is not a conformance failure by itself, and it is recorded here as a finding because of
 what it compounds. The ticker's links are moving (finding 2), unstoppable (finding 2), and
 seven of the stops before the navigation announce as nothing (finding 3). The ordering turns
 three separate faults into one barrier that every keyboard user meets before they can do
 anything.</p>
-      <p>The skip link does rescue this, and it works — see the note at the end of this section. But a
+      <p class="mb-4">The skip link does rescue this, and it works — see the note at the end of this section. But a
 skip link is for bypassing repeated blocks, not for making the navigation reachable.</p>
-      <h2>Finding 16. The ticker's contents exist twice, and neither copy is hidden</h2>
-      <p>The marquee duplicates its list of headlines so that the scroll can loop without a visible
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Finding 16. The ticker's contents exist twice, and neither copy is hidden</h2>
+      <p class="mb-4">The marquee duplicates its list of headlines so that the scroll can loop without a visible
 seam. There are two js-marquee elements, each holding the same ten links, and <strong>neither
 carries aria-hidden</strong>.</p>
-      <p>So the ticker is twenty tab stops for ten headlines, and a screen reader reads every trending
+      <p class="mb-4">So the ticker is twenty tab stops for ten headlines, and a screen reader reads every trending
 headline twice. The second copy is purely presentational — it exists for the animation and
 carries no information the first does not.</p>
-      <p>This is the cheapest significant fix in the whole report. Marking the duplicate copy
+      <p class="mb-4">This is the cheapest significant fix in the whole report. Marking the duplicate copy
 aria-hidden="true" and giving its links tabindex="-1" halves the ticker's cost to both
 screen reader and keyboard users, changes nothing visually, and risks nothing, because the
 first copy remains fully available.</p>
-      <h2>Finding 17. Every landmark on the page is unnamed</h2>
-      <p>There are ten landmarks on the home page and not one carries an accessible name. The
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Finding 17. Every landmark on the page is unnamed</h2>
+      <p class="mb-4">There are ten landmarks on the home page and not one carries an accessible name. The
 duplicates are the problem:</p>
-      <ul>
-        <li>Two navigation landmarks, the desktop menu and the mobile menu, both unnamed.</li>
-        <li>Four complementary landmarks, one sidebar and three footer widget areas, all unnamed.</li>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">Two navigation landmarks, the desktop menu and the mobile menu, both unnamed.</li>
+        <li class="mb-1">Four complementary landmarks, one sidebar and three footer widget areas, all unnamed.</li>
       </ul>
-      <p>A screen reader user listing the landmarks on this page hears "navigation, navigation,
+      <p class="mb-4">A screen reader user listing the landmarks on this page hears "navigation, navigation,
 complementary, complementary, complementary, complementary". The landmark list is one of the
 main ways a blind reader orients themselves on an unfamiliar page, and here it tells them
 almost nothing.</p>
-      <p>This is reported as a strong recommendation rather than a clear-cut failure, and the
+      <p class="mb-4">This is reported as a strong recommendation rather than a clear-cut failure, and the
 distinction is worth keeping. There is no success criterion that says "name your landmarks".
 It is usually argued under 1.3.1 Info and Relationships, and that argument is reasonable but
 not airtight when the landmarks themselves are correctly marked up, which here they are.</p>
-      <p>What to do: aria-label="Main" and aria-label="Mobile" on the two navigation landmarks,
+      <p class="mb-4">What to do: aria-label="Main" and aria-label="Mobile" on the two navigation landmarks,
 and distinct labels on the four complementary regions. Two nav landmarks with the same name
 would be no better than two with none.</p>
-      <h2>Correction to finding 12: the clipped headlines are not a phone problem</h2>
-      <p>The second pass reported the clipped headlines at narrow width and described the people
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Correction to finding 12: the clipped headlines are not a phone problem</h2>
+      <p class="mb-4">The second pass reported the clipped headlines at narrow width and described the people
 affected as readers on phones and anyone who zooms. Measuring across widths shows the second
 half of that was the important half, and the first half understated the reach.</p>
-      <p>Elements with text clipped off the top of their card:</p>
-      <ul>
-        <li>At 1280 pixels: none. The layout is fine.</li>
-        <li>At 1024 pixels: three, with the Styrofoam headline losing 54 pixels.</li>
-        <li>At 800 pixels: seven, with losses from 22 to 220 pixels.</li>
-        <li>At 350 pixels: fifteen.</li>
+      <p class="mb-4">Elements with text clipped off the top of their card:</p>
+      <ul class="mb-4 ml-6 list-disc">
+        <li class="mb-1">At 1280 pixels: none. The layout is fine.</li>
+        <li class="mb-1">At 1024 pixels: three, with the Styrofoam headline losing 54 pixels.</li>
+        <li class="mb-1">At 800 pixels: seven, with losses from 22 to 220 pixels.</li>
+        <li class="mb-1">At 350 pixels: fifteen.</li>
       </ul>
-      <p>So the fault begins somewhere between 1280 and 1024 pixels. That is tablets and small
+      <p class="mb-4">So the fault begins somewhere between 1280 and 1024 pixels. That is tablets and small
 laptops, not only phones.</p>
-      <p>It also means this is a <strong>Success Criterion 1.4.4 Resize Text</strong> failure at Level AA, in
+      <p class="mb-4">It also means this is a <strong>Success Criterion 1.4.4 Resize Text</strong> failure at Level AA, in
 addition to 1.4.10 Reflow. A reader on an ordinary 1280-pixel screen who zooms to 150 per
 cent has an effective viewport of about 853 pixels, which is well inside the failing range.
 Zooming is the commonest adaptation there is for low vision, and on this site it destroys
 the headlines.</p>
-      <p>The mechanism is unchanged: the card has a fixed height with overflow: hidden, the text
+      <p class="mb-4">The mechanism is unchanged: the card has a fixed height with overflow: hidden, the text
 inside it is bottom-aligned, and a headline that wraps to more lines grows upward and out of
 the box. Longer headlines fail at wider viewports than short ones, which is why the Styrofoam
 story is the first to break.</p>
-      <h2>A note on the skip link, which does work</h2>
-      <p>While testing the above I doubted the first pass's verdict that the skip link works, because
+      <h2 class="mt-8 mb-3 text-2xl font-bold">A note on the skip link, which does work</h2>
+      <p class="mb-4">While testing the above I doubted the first pass's verdict that the skip link works, because
 activating it leaves document.activeElement on &lt;body&gt; rather than on the target, and the
 target is a plain div with no tabindex="-1".</p>
-      <p>I tested it with real key presses rather than trusting that signal. Focus the link, press
+      <p class="mb-4">I tested it with real key presses rather than trusting that signal. Focus the link, press
 Enter, press Tab: the next stop is inside the content. It works. Chromium sets the sequential
 focus navigation starting point on fragment navigation even when the target cannot hold
 focus, so the markup gets away with it.</p>
-      <p>The first pass's verdict stands. The one thing worth doing is adding tabindex="-1" to the
+      <p class="mb-4">The first pass's verdict stands. The one thing worth doing is adding tabindex="-1" to the
 #content element, which makes the behaviour a property of the page rather than of the
 browser. That is hardening, not a fix.</p>
-      <h2>The ordering question itself</h2>
-      <p>The suggestion was navigation first, then search, then Trending. My answer is a qualified
+      <h2 class="mt-8 mb-3 text-2xl font-bold">The ordering question itself</h2>
+      <p class="mb-4">The suggestion was navigation first, then search, then Trending. My answer is a qualified
 yes, and the qualifications matter more than the agreement.</p>
-      <p><strong>It is not a conformance failure as it stands.</strong> The source order matches the visual order,
+      <p class="mb-4"><strong>It is not a conformance failure as it stands.</strong> The source order matches the visual order,
 so 1.3.2 Meaningful Sequence passes. The focus order preserves meaning, so 2.4.3 Focus Order
 passes. The skip link works, so 2.4.1 Bypass Blocks is met. The header is identical on every
 page, so 3.2.3 Consistent Navigation is met. No criterion in WCAG says navigation must
 precede search, and search sitting in the logo row is a convention on a very large number of
 sites. Reordering this is an improvement, not a repair, and it should be argued for on those
 terms.</p>
-      <p><strong>Moving the ticker out of first position is the part worth doing</strong>, and the reason is finding
+      <p class="mb-4"><strong>Moving the ticker out of first position is the part worth doing</strong>, and the reason is finding
 15 rather than the abstract ordering: it is what puts twenty moving links in front of the
 navigation. Moving search above or below the navigation is the weakest part of the proposal
 and I would not spend anything on it.</p>
-      <p><strong>There is a trap to avoid.</strong> It is tempting to reorder the source and keep the green bar
+      <p class="mb-4"><strong>There is a trap to avoid.</strong> It is tempting to reorder the source and keep the green bar
 visually at the top with CSS. Do not. That would make the source order diverge from the
 visual order, which is precisely what 1.3.2 Meaningful Sequence forbids, and the site
 currently passes it. If the ticker moves, it moves in both, which makes this a design
 decision about the look of the masthead and not only a code change.</p>
-      <p><strong>The cheaper route to most of the same benefit</strong> is findings 16 and 2 together: hide the
+      <p class="mb-4"><strong>The cheaper route to most of the same benefit</strong> is findings 16 and 2 together: hide the
 duplicate copy, which halves the ticker to ten stops, and add the pause control. That leaves
 the masthead as designed and removes most of the cost. If the ticker is reordered as well,
 better again — but the two fixes above are worth more per unit of effort and carry no design
 argument with them.</p>
-      <h2>Revised totals</h2>
-      <p>Across the five pages examined: seven failures at Level A and six at Level AA, plus two
+      <h2 class="mt-8 mb-3 text-2xl font-bold">Revised totals</h2>
+      <p class="mb-4">Across the five pages examined: seven failures at Level A and six at Level AA, plus two
 strong recommendations that are not conformance failures — the unnamed landmarks and the
 header source order.</p>
     </main>
